@@ -1,0 +1,8 @@
+confii_team:
+  name: Confii maintainers
+  title: Confii project
+  url: https://github.com/confiify
+  image_url: https://github.com/confiify.png
+  page: true
+  socials:
+    github: confiify

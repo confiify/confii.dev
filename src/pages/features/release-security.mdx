@@ -1,0 +1,35 @@
+---
+title: Release security
+description: Verify immutable tags, checksums, SBOMs, Sigstore bundles, and SLSA provenance.
+---
+
+# Release security
+
+Verify immutable tags, checksums, SBOMs, Sigstore bundles, and SLSA provenance.
+
+## How Confii Go approaches it
+
+Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive-value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider-specific tests in the production-ready Go repository.
+
+![Release security flow](/diagrams/architecture-map.svg)
+
+## Short example
+
+```bash
+sha256sum -c checksums.txt\ngh attestation verify <archive> --repo confiify/confii-go
+```
+
+The exact imports and setup depend on the selected loaders or providers. Start with the [five-minute quick start](/docs/getting-started/quick-start/) and add one capability at a time.
+
+## Important limitation
+
+Verification proves an artifact's published identity and process evidence; it does not eliminate application-level risk or replace dependency review.
+
+Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them.
+
+## Verify the claim
+
+- [Confii Go source](https://github.com/confiify/confii-go)
+- [Search relevant tests](https://github.com/confiify/confii-go/search?q=release%20security&type=code)
+- [Documentation](/docs/)
+- [Trust centre](/trust/)

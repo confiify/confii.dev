@@ -1,0 +1,13 @@
+# Confii
+
+> Complete configuration management across languages. Confii Go v2.1.0 is production-ready; Python, TypeScript, and Rust implementations are in development.
+
+- Documentation: https://confii.dev/docs/
+- Quick start: https://confii.dev/docs/getting-started/quick-start/
+- Examples: https://confii.dev/examples/
+- Security: https://confii.dev/security/
+- Trust evidence: https://confii.dev/trust/
+- Releases: https://confii.dev/releases/
+- Source: https://github.com/confiify/confii-go
+- Go API: https://pkg.go.dev/github.com/confiify/confii-go/v2
+- Licence: https://github.com/confiify/confii-go/blob/main/LICENSE

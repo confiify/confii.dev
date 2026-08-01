@@ -1,0 +1,35 @@
+---
+title: Merge strategies
+description: Choose replace, append, deep-merge, or other supported behavior globally and at selected paths.
+---
+
+# Merge strategies
+
+Choose replace, append, deep-merge, or other supported behavior globally and at selected paths.
+
+## How Confii Go approaches it
+
+Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive-value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider-specific tests in the production-ready Go repository.
+
+![Merge strategies flow](/diagrams/composition-merge.svg)
+
+## Short example
+
+```go
+WithMergeStrategy(confii.StrategyMerge),\n    confii.WithMergeStrategyMap(map[string]confii.MergeStrategy{"features": confii.StrategyAppend})
+```
+
+The exact imports and setup depend on the selected loaders or providers. Start with the [five-minute quick start](/docs/getting-started/quick-start/) and add one capability at a time.
+
+## Important limitation
+
+A permissive merge cannot infer domain intent. Define array and destructive-replacement behavior explicitly and cover it with configuration tests.
+
+Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them.
+
+## Verify the claim
+
+- [Confii Go source](https://github.com/confiify/confii-go)
+- [Search relevant tests](https://github.com/confiify/confii-go/search?q=merge%20strategies&type=code)
+- [Documentation](/docs/)
+- [Trust centre](/trust/)

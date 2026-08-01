@@ -1,0 +1,356 @@
+[
+  {
+    "title": "Cloud and provider integrations",
+    "description": "Configure Confii Go cloud loaders and secret stores.",
+    "url": "/docs/integrations/providers/",
+    "content": "Cloud and provider integrations Provider SDKs live in separate modules. Provider Loader Secret store Tag AWS S3, SSM Secrets Manager aws Azure cloud configuration Key Vault azure Google Cloud cloud configuration Secret Manager gcp Vault / OpenBao Stable KV compatible vault IBM Cloud configuration provider specific ibm Prefer workload identity and least privilege. Set deadlines, test connection failure, and document cache expiration. Live OpenBao CI verifies Token, AppRole, and KV v2 operations. Other adapters have protocol tests and require provider side identity setup."
+  },
+  {
+    "title": "Command-line interface",
+    "description": "Initialize projects, inspect plans, validate, load, explain, diff, and test provider connections.",
+    "url": "/features/cli/",
+    "content": "Command line interface Initialize projects, inspect plans, validate, load, explain, diff, and test provider connections. How Confii Go approaches it Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider specific tests in the production ready Go repository. Short example The exact imports and setup depend on the selected loaders or providers. Start with the five minute quick start and add one capability at a time. Important limitation CLI output may reflect effective configuration. Use redaction, restrict CI artifacts, and review exports before sharing. Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them. Verify the claim Confii Go source Search relevant tests Documentation Trust centre"
+  },
+  {
+    "title": "Community",
+    "description": "Contribute code, documentation, examples, and feedback to Confii.",
+    "url": "/community/",
+    "content": "Build Confii with us Confii is an open source configuration ecosystem. Contributions can be code, tests, documentation, examples, issue reproduction, security research, or careful correction of comparison data. Choose a path Repository source, issues, pull requests, and workflows Discussions design questions and community help Issue tracker confirmed bugs and scoped work Good first issues approachable contributions Contribution guide development and review expectations Code of conduct participation standards Security reporting private vulnerability reporting Contribution expectations Focused pull requests should explain user and security impact, update documentation when behavior changes, include positive, negative, and boundary tests, and carry DCO sign off. Material changes require review from someone other than the author. Documentation fixes are welcome in both the source repository and this site. Use each page's edit link or report a documentation issue."
+  },
+  {
+    "title": "Comparison centre",
+    "description": "Reproducible, respectful comparisons between Confii and common Go configuration approaches.",
+    "url": "/compare/",
+    "content": "Compare configuration approaches The question is not whether another project is \"good.\" It is whether its documented behavior matches the lifecycle your application needs. Method Comparisons record the version, verification date, upstream documentation, and the category definition. Confii limitations remain visible. We do not infer support from feature names alone. Approach Loading Typed materialization Origin history Drift / snapshots Best fit Confii Go v2.1.0 Multi source Generic Config[T] Built in Built in Managed production lifecycle Basic loader Usually Varies Usually absent Application owned Small, stable input surface Viper Multi source Decode to structs Limited Application owned Established Go applications Koanf Provider based Unmarshal Limited Application owned Composable loading pipeline Custom code Whatever you build Whatever you build Whatever you build Whatever you build Narrow, highly specific needs Last verified: 2026 08 01 . Confii Go source revision: 75fdd89d5ed8c6cafb276b47e63eeb5cdac7a572 . Confii vs Viper Confii vs Koanf Confii vs Confita Confii vs custom configuration Maintainers and users of compared projects are invited to submit a correction. A correction should include the affected statement, upstream version, and a primary source or reproducer."
+  },
+  {
+    "title": "Configuration lifecycle",
+    "description": "Understand Confii startup, publication, mutation, reload, freeze, and cleanup.",
+    "url": "/docs/configuration/lifecycle/",
+    "content": "Configuration lifecycle Confii separates construction from publication. Sources, secret resolution, hooks, materialization, and validation run against a private candidate. Only success becomes visible. confii.NewT supplies a background context with a 60 second safety timeout. Use NewWithContextT to inherit deployment cancellation, tracing, or a stricter deadline. Freeze configuration when policy forbids mutation. Runtime overrides and secret refresh participate in snapshot consistency. Always call Close() to stop watchers and release owned providers. Coordinate it with application shutdown. After close, mutation and restore operations must not resurrect state."
+  },
+  {
+    "title": "Configuration schema",
+    "description": "Reference the main Confii self-configuration concepts.",
+    "url": "/docs/reference/configuration-schema/",
+    "content": "Configuration schema The project control plane is .confii.yaml , .confii.json , or .confii.toml . Use one family and format. Explicit code overrides self configuration; self configuration overrides built ins. Use confii init dry run and confii plan to inspect the result. The installed CLI help and versioned source are authoritative for field level behavior."
+  },
+  {
+    "title": "Configuration sources",
+    "description": "Load and order Confii configuration sources.",
+    "url": "/docs/configuration/sources/",
+    "content": "Configuration sources A source produces one configuration layer and a stable source identity. Confii Go supports files, environment variables, HTTP, Git, cloud services, defaults, and custom loader interfaces. Source order is precedence order: later layers override earlier ones according to the selected merge strategy. Inspect the plan before deployment: Explicit code options take priority over self configuration, which takes priority over built in defaults. Required sources fail the candidate when unavailable or malformed. Runtime work happens on a private candidate so active readers keep the last complete snapshot. Do not put credentials in a loader's source name or URL. Prefer provider credential chains, restrict file and HTTP sources to trusted locations, set context deadlines, and use confii connections test for deployment preflight."
+  },
+  {
+    "title": "Confii",
+    "description": "Complete configuration management across languages.",
+    "url": "/",
+    "content": "Load merge validate resolve secrets trace origins detect drift reload snapshot rollback Go Python TypeScript Rust."
+  },
+  {
+    "title": "Confii CLI",
+    "description": "Initialize, inspect, validate, explain, diff, and automate configuration.",
+    "url": "/docs/cli/cli/",
+    "content": "Confii CLI Use explicit non interactive flags in CI. Check documented exit status instead of parsing human prose. Keep exports and debug reports out of public logs. confii init is idempotent, supports dry run, preflights outputs, and requires intentional force for replacement. It does not delete obsolete files from a previous layout. Shell completion and the full flag reference are available from confii help and subcommand help ."
+  },
+  {
+    "title": "Confii vs Confita",
+    "description": "A dated comparison of Confii Go and Confita.",
+    "url": "/compare/confita/",
+    "content": "Confii Go and Confita Verified: 2026 08 01. Confii: v2.1.0. Verify the exact Confita release used by your application. Confita focuses on loading configuration into structs from multiple backends. That narrow scope is attractive when initialization is the complete problem. Confii extends beyond loading into origin tracking, validation stages, secret resolution, runtime candidates, observability, drift, snapshots, and rollback. Evaluate the smallest system that satisfies your actual operational requirements. A service that loads once from environment variables may not benefit from a lifecycle manager. A service that reloads remote sources, routes secrets, or must explain effective values may. Sources: Confita repository, Confii source. Submit a correction"
+  },
+  {
+    "title": "Confii vs custom configuration",
+    "description": "Decide when a shared configuration lifecycle is preferable to application-owned code.",
+    "url": "/compare/custom-configuration/",
+    "content": "Confii or custom code? Custom configuration can be the right answer when inputs are few, immutable after startup, and owned by one team. It minimizes dependency surface and lets the application enforce exactly one contract. The cost appears when each service independently rebuilds precedence, typed conversion, validation order, secret redaction, watcher failure handling, drift, diagnostics, and rollback. Those implementations must be tested under concurrency and maintained across provider changes. Use custom code when the behavior fits on one page and failure cases remain obvious. Consider Confii when multiple services need the same explicit lifecycle, provider integrations, source evidence, or operational controls. A fair evaluation should prototype both approaches, count transitive dependencies including opt in cloud modules, test malformed input and provider outages, and include the maintenance cost of bespoke security boundaries. Confii architecture Submit a correction"
+  },
+  {
+    "title": "Confii vs Koanf",
+    "description": "A dated, source-linked comparison of Confii Go and Koanf.",
+    "url": "/compare/koanf/",
+    "content": "Confii Go and Koanf Verified: 2026 08 01. Confii: v2.1.0. Reconfirm the Koanf release under evaluation. Koanf uses small provider and parser interfaces to load and merge configuration, which can be an excellent fit for applications that want a composable loading pipeline. Confii adds an opinionated operational lifecycle around that pipeline. Area Koanf Confii Go Provider based loading Core design Loader modules Struct unmarshal Yes Generic typed materialization Watch support Provider dependent Lifecycle managed Merge customization Global/custom callbacks Named and per path strategies Value origin history Application owned Built in Secret stores Compose separately Routed placeholder providers Drift / version rollback Application owned Built in Koanf's smaller conceptual surface can be an advantage. Confii's additional machinery has a learning and dependency cost, particularly when cloud modules are enabled. Sources: Koanf repository, Confii architecture. Submit a correction"
+  },
+  {
+    "title": "Confii vs Viper",
+    "description": "A dated, source-linked comparison of Confii Go and Viper.",
+    "url": "/compare/viper/",
+    "content": "Confii Go and Viper Verified: 2026 08 01. Confii: v2.1.0. Viper: compare against the current version selected by your evaluation; re run the method before adopting. Viper is a mature, widely used Go configuration library with files, environment variables, flags, remote sources, aliases, and watching. Confii targets a broader lifecycle with per path merge policy, secret provider routing, source history, drift, snapshots, rollback, validation transactions, and release evidence controls. Question Viper Confii Go Read common formats and environment values? Yes Yes Watch configuration files? Yes Yes Generic typed configuration? Decode/unmarshal patterns Config[T] and Typed() Per path merge strategies? Not a documented core contract Built in Explain complete value origin and overrides? Application owned Built in Drift, snapshots, and rollback? Application owned Built in Secret store placeholder resolution? Application/provider glue Built in with opt in modules Choose Viper when You already depend on its conventions, need its established ecosystem, and do not need Confii's operational lifecycle. Migration cost is real and should be justified. Choose Confii when Origin tracking, transactionally validated reload, provider routed secrets, drift, or rollback are requirements you would otherwise build and maintain. Sources: Viper documentation, Confii source, Confii merge tests. Submit a correction"
+  },
+  {
+    "title": "Cookie policy",
+    "description": "Confii.dev avoids nonessential cookies.",
+    "url": "/legal/cookies/",
+    "content": "Cookie policy Confii.dev does not use nonessential cookies in its initial release. Docusaurus may store your light or dark theme preference in browser storage so the interface remains consistent on your device. This is a local preference and is not used for advertising or cross site profiling. If cookie requiring functionality is introduced later, this page and the privacy notice must be updated before deployment, and consent controls must match the actual behavior."
+  },
+  {
+    "title": "Designing verifiable open-source releases",
+    "description": "A release should connect source, build process, artifact, dependencies, and verification instructions.",
+    "url": "/blog/designing-verifiable-open-source-releases/",
+    "content": "\"Download the latest binary\" is convenient advice, but it leaves important questions unanswered. Which source produced it? What dependencies are inside? Was the tag mutable? Can another party verify the build identity? A verifiable release turns those questions into artifacts and repeatable checks. Start with an immutable identity The release version, Git tag, source commit, module path, and CLI reported version should agree. Tags should be signed and protected from mutation. Breaking public API changes belong in a new major module path with an explicit migration guide. Confii Go uses API compatibility checks against the latest stable release so accidental incompatibility is caught before packaging. Describe what is inside An SBOM inventories packages and versions. A checksum connects the downloaded archive to the published release set. OpenVEX records narrow vulnerability status decisions with technical justification instead of hiding scanner output. These artifacts answer different questions; none replaces the others. Attest how it was built Provenance connects an artifact to its repository and build workflow. Sigstore bundles support identity based verification. Reproducible build checks add another useful signal by producing byte identical CLI outputs from declared inputs. Verification still has a trust root. A user must validate the repository identity, tag, workflow, and expected artifact before accepting the result. Keep controls executable A prose release policy is useful only when automation enforces it. Dependency review, static analysis, vulnerability scanning, secret scanning, fuzzing, licence checks, API compatibility, reproducibility, SBOM interoperability, and artifact validation should run in CI with pinned tools. Exceptions should be narrow, visible, and machine readable where possible. Publish the verification path Users should not reverse engineer filenames and commands. Release notes should link checksums, SBOMs, provenance, bundles, breaking changes, and upgrade steps. The site should cache release metadata so a temporary API failure cannot break documentation builds. Trust comes from a connected trail: source, review, workflow, artifact, metadata, and instructions. The website's role is to make that trail easy to inspect without overstating what it proves. Open the trust centre Review releases"
+  },
+  {
+    "title": "Drift detection",
+    "description": "Compare Confii configurations and detect unintended changes.",
+    "url": "/docs/drift-and-rollback/drift/",
+    "content": "Drift detection Drift is the difference between an expected baseline and observed effective configuration. Create a baseline only after validation and approval. Preserve type fidelity and redact sensitive paths. Useful checks include deployment preflight, periodic conformance, and incident diagnosis. Reports should include baseline identity, active version, time, and source metadata. Drift is evidence, not policy. Define allowed paths and response ownership outside the library, then test that policy with representative changes."
+  },
+  {
+    "title": "Drift detection",
+    "description": "Compare the live configuration with a known baseline and classify meaningful changes.",
+    "url": "/features/drift-detection/",
+    "content": "Drift detection Compare the live configuration with a known baseline and classify meaningful changes. How Confii Go approaches it Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider specific tests in the production ready Go repository. Short example The exact imports and setup depend on the selected loaders or providers. Start with the five minute quick start and add one capability at a time. Important limitation Drift detection reports differences; it does not decide whether every difference is harmful. Define policy at the deployment boundary. Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them. Verify the claim Confii Go source Search relevant tests Documentation Trust centre"
+  },
+  {
+    "title": "Dynamic reload",
+    "description": "Reload Confii configuration transactionally and safely under concurrency.",
+    "url": "/docs/dynamic-configuration/reloading/",
+    "content": "Dynamic reload File watching can trigger reload, or call ReloadWithContext explicitly. Confii prepares remote work on a private candidate and publishes only after resolution, transformation, validation, and materialization. A trailing edge debounce combines editor write bursts. Configure it for the deployment; zero retains immediate behavior. Set deadlines, keep validation strict, observe success and rejection, keep callbacks fast, close watchers, and test invalid files, deleted includes, rapid writes, timeouts, and concurrent readers. Filesystem watch semantics vary by platform. Use explicit triggers for remote sources without compatible notifications."
+  },
+  {
+    "title": "Dynamic reload",
+    "description": "Watch configuration inputs, construct private candidates, and publish only after complete validation.",
+    "url": "/features/dynamic-reload/",
+    "content": "Dynamic reload Watch configuration inputs, construct private candidates, and publish only after complete validation. How Confii Go approaches it Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider specific tests in the production ready Go repository. Short example The exact imports and setup depend on the selected loaders or providers. Start with the five minute quick start and add one capability at a time. Important limitation Filesystem watch semantics vary by platform and editor. Remote sources require an application controlled trigger or provider integration. Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them. Verify the claim Confii Go source Search relevant tests Documentation Trust centre"
+  },
+  {
+    "title": "Environment selection",
+    "description": "Choose named-file or sectioned environment configuration without ambiguous precedence.",
+    "url": "/docs/configuration/environments/",
+    "content": "Environment selection Confii supports two primary models. Named files keep shared values in config/default.yaml and small overrides in files such as production.yaml . A sectioned file keeps default , development , and production sections together. Choose one model. Hybrid mode exists for controlled migrations and requires an explicit conflict policy. Precedence is explicit WithEnv , environment switcher, project default, then the built in empty selection. Keep the selector namespace separate from value overrides such as MYAPP SERVER PORT . Use confii env , confii env list , and confii plan to verify behavior. Confii rejects ambiguous self configuration families and accidental mixed environment models rather than guessing."
+  },
+  {
+    "title": "Error catalogue",
+    "description": "Recognize and handle Confii configuration error categories.",
+    "url": "/docs/reference/errors/",
+    "content": "Error catalogue Stage Typical cause Response Discovery ambiguous self configuration choose one family and verify working directory Source missing file, timeout, authentication fix source; retain previous runtime snapshot Parse malformed input correct syntax and add regression fixture Merge invalid strategy or conflict make path policy explicit Resolve missing secret or disabled resolver configure provider or trusted opt in Convert incompatible Go type fix producer or contract Validate rule failed reject candidate and report redacted path Lifecycle operation after close fix ownership and shutdown order Version unknown snapshot verify identity and policy Log category, operation, and redacted source identity. Never log full configuration. In tests, assert structured error categories with errors.Is rather than brittle message text."
+  },
+  {
+    "title": "Examples and recipes",
+    "description": "Working Confii Go examples from minimal loading through cloud-backed production patterns.",
+    "url": "/examples/",
+    "content": "Learn by running The companion examples exercise the same public v2 API documented here. Every recipe states its prerequisites, commands, expected result, and failure boundary. Example Goal Prerequisites Minimal application Load typed configuration Go 1.25+ YAML + environment Override nested paths safely Shell environment Named environments Separate shared defaults from small overrides Go 1.25+ Per path merge Append one collection while replacing another Go 1.25+ Secret resolution Keep secret values out of files Environment store Vault / OpenBao Resolve KV v2 values Docker, OpenBao AWS / LocalStack Exercise opt in cloud modules Docker, build tag aws Dynamic reload Reject invalid candidates and keep the last snapshot fsnotify compatible filesystem Drift and rollback Compare a baseline and restore a snapshot Go 1.25+ Observability Subscribe to lifecycle events and metrics Go 1.25+ Testing configuration Isolate test values and assert failure cases go test Docker / Kubernetes Use workload identity and immutable defaults Container runtime Run the companion application Expected local result: the service loads config/default.yaml and config/development.yaml , materializes the typed configuration, and prints redacted operational diagnostics. :::caution Failure cases are part of the example The cloud and Vault recipes intentionally document missing credentials, unavailable services, invalid values, and provider build tag errors. Never replace fake values with production credentials in committed example files. ::: Quick start Companion repository"
+  },
+  {
+    "title": "Explain a value",
+    "description": "Trace Confii value origins, layers, overrides, and redacted diagnostics.",
+    "url": "/docs/introspection/explain/",
+    "content": "Explain a value Ask Confii for evidence instead of reconstructing precedence from memory. Explain reports the current value or redaction, source, override count, and history. Layers() describes the stack. SourcePlan() shows intended order. Troubleshoot by confirming the environment, inspecting the source plan, explaining the path, checking merge strategy, and reviewing hooks or resolvers. Source identities must not contain credentials. Custom loaders should supply stable, non sensitive names. Treat debug output as operational data even with redaction."
+  },
+  {
+    "title": "Features",
+    "description": "Explore Confii's complete configuration lifecycle capabilities.",
+    "url": "/features/",
+    "content": "The complete configuration lifecycle Confii Go is not only a reader for configuration files. It gives applications one model for loading, composition, validation, secret resolution, runtime change, inspection, and recovery. Multi source loading Declare files, environment variables, HTTP, Git, or cloud sources and preserve their order. Explore loading Merge strategies Choose predictable global behavior and override it for individual paths. Explore merging Type safety Materialize configuration into Go structs and keep access explicit. Explore type safety Validation Apply struct tag, JSON Schema, and custom validation before publication. Explore validation Secrets Resolve placeholders through environment, Vault/OpenBao, AWS, Azure, or GCP providers. Explore secrets Introspection Explain values, layers, override history, conflicts, and source plans. Explore introspection Drift detection Compare effective configuration to a known baseline without exposing secrets. Explore drift Dynamic reload Watch files and publish only complete, validated candidates. Explore reload Versioning and rollback Snapshot, compare, and restore configuration versions. Explore rollback Observability Emit lifecycle events and collect access/change metrics. Explore observability CLI Initialize, inspect, validate, explain, diff, and automate configuration. Explore the CLI Release security Verify checksums, SBOMs, signatures, and provenance. Explore release security Confii Python, TypeScript, and Rust are in development. These capability statements describe the production ready Go implementation unless noted otherwise."
+  },
+  {
+    "title": "Five-minute quick start",
+    "description": "Create a typed, environment-aware Confii Go application.",
+    "url": "/docs/getting-started/quick-start/",
+    "content": "Five minute quick start Create main.go : The generated development configuration prints 127.0.0.1:8080 ; production overrides the host while retaining the shared port. A malformed source, unresolved required secret, hook error, or strict validation error stops construction. During runtime reload, the failed candidate is rejected and the previous snapshot stays live."
+  },
+  {
+    "title": "Glossary",
+    "description": "Shared Confii configuration-management terminology.",
+    "url": "/docs/reference/glossary/",
+    "content": "Glossary Candidate private configuration assembled before publication. Configuration layer values produced by one ordered source. Configuration management loading plus merge, validation, secrets, explanation, change, observation, and recovery. Drift difference between a baseline and observed effective configuration. Effective configuration accepted, merged, resolved, validated state. Merge strategy rule for combining a later layer globally or at a path. Provider external configuration or secret integration. Sensitive path path whose value stays redacted in diagnostics and history. Snapshot accepted state saved for comparison or restoration. Source tracking metadata linking values to layers and override history. Stable supported production capability for the stated implementation and version. Value origin source responsible for the current value."
+  },
+  {
+    "title": "Installation",
+    "description": "Install the Confii Go v2 library, CLI, and optional cloud providers.",
+    "url": "/docs/getting-started/installation/",
+    "content": "Installation Prerequisites Go 1.25 or newer An existing Go module for the library $(go env GOPATH)/bin on PATH for the CLI Library and CLI Pin the version in production. Commit go.mod and go.sum , then run go mod verify and your complete test suite. Optional cloud integrations Available tags are aws , azure , gcp , vault , and ibm . Keep the root, loader, and secret modules on compatible versions. If confii is not found, add the Go binary directory to PATH . If a provider symbol is missing, confirm both its module and build tag. Prefer workload identity or provider default credential chains. Never put cloud credentials in .confii.yaml . Next: create a project."
+  },
+  {
+    "title": "Integrations",
+    "description": "Confii Go source, secret-store, observability, and deployment integrations with honest support status.",
+    "url": "/integrations/",
+    "content": "Integrations Confii Go keeps cloud SDKs out of the core module. Provider integrations use separate modules and explicit build tags, so applications include only what they operate. Integration Status Module / tag Authentication Verification YAML, JSON, TOML, INI, dotenv Stable core filesystem Unit, fuzz, and integration tests Environment variables Stable core process environment Unit and precedence tests HTTP sources Stable core caller defined transport Unit and integration tests Git sources Stable loader modules repository credentials Integration tests AWS S3 and SSM Stable loader/cloud/v2/aws AWS default chain Isolated tagged consumer tests Azure configuration Stable loader/cloud/v2/azure DefaultAzureCredential Isolated tagged consumer tests Google Cloud Stable loader/cloud/v2/gcp ADC/workload identity Isolated tagged consumer tests IBM Cloud Stable loader/cloud/v2/ibm provider credentials Isolated tagged consumer tests Vault / OpenBao Stable secret/cloud/v2/vault Token, AppRole and adapters Live OpenBao Token/AppRole CI AWS Secrets Manager Stable secret/cloud/v2/aws AWS default chain SDK and tagged consumer tests Azure Key Vault Stable secret/cloud/v2/azure DefaultAzureCredential SDK and tagged consumer tests GCP Secret Manager Stable secret/cloud/v2/gcp ADC/workload identity SDK and tagged consumer tests OpenTelemetry bridge Stable observe application wiring Unit and race tests Kubernetes and containers Stable pattern core + chosen providers workload identity preferred Runnable companion examples Install one provider Build tags are aws , azure , gcp , vault , and ibm . Keep the root, loader, and secret modules on compatible released versions. Provider documentation Runnable examples"
+  },
+  {
+    "title": "Introspection",
+    "description": "Explain a value, inspect source layers, review override history, and export redacted diagnostics.",
+    "url": "/features/introspection/",
+    "content": "Introspection Explain a value, inspect source layers, review override history, and export redacted diagnostics. How Confii Go approaches it Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider specific tests in the production ready Go repository. Short example The exact imports and setup depend on the selected loaders or providers. Start with the five minute quick start and add one capability at a time. Important limitation Introspection is only as precise as loader and mutation metadata. Custom integrations should supply stable, non sensitive source identities. Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them. Verify the claim Confii Go source Search relevant tests Documentation Trust centre"
+  },
+  {
+    "title": "Merge strategies",
+    "description": "Define predictable global and per-path configuration merges.",
+    "url": "/docs/configuration/merge-strategies/",
+    "content": "Merge strategies A merge strategy defines how a later layer combines with the candidate already assembled. Use deep merge for nested maps when partial overrides are expected, replace when a subtree must be atomic, and append only when ordering and duplicates are explicit. Tests should cover base only fields, scalar override, nested maps, collections, type conflicts, invalid strategies, and the final value origin. A permissive merge cannot infer domain intent. Producers and consumers must agree on array ordering, null behavior, and indivisible subtrees."
+  },
+  {
+    "title": "Merge strategies",
+    "description": "Choose replace, append, deep-merge, or other supported behavior globally and at selected paths.",
+    "url": "/features/merge-strategies/",
+    "content": "Merge strategies Choose replace, append, deep merge, or other supported behavior globally and at selected paths. How Confii Go approaches it Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider specific tests in the production ready Go repository. Short example The exact imports and setup depend on the selected loaders or providers. Start with the five minute quick start and add one capability at a time. Important limitation A permissive merge cannot infer domain intent. Define array and destructive replacement behavior explicitly and cover it with configuration tests. Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them. Verify the claim Confii Go source Search relevant tests Documentation Trust centre"
+  },
+  {
+    "title": "Migrating from Koanf",
+    "description": "Map a Koanf provider pipeline to the Confii lifecycle.",
+    "url": "/docs/migrations/from-koanf/",
+    "content": "Migrating from Koanf Koanf providers and parsers map naturally to Confii sources, but merge and watch behavior may differ. List each provider in effective order, its parser, custom merge callbacks, delimiters, unmarshal configuration, and watch callbacks. Recreate that contract with explicit Confii loaders and per path strategies. Add source plan assertions first. Then introduce typed validation, explanation, sensitive paths, and transactional reload one boundary at a time. Migration is complete when valid outputs match intentionally, invalid inputs fail at the selected stage, runtime failures keep the last snapshot, and operators can explain a changed value. Keep a dated comparison fixture in CI through the rollback window."
+  },
+  {
+    "title": "Migrating from Viper",
+    "description": "Move a Viper-based Go application to Confii deliberately.",
+    "url": "/docs/migrations/from-viper/",
+    "content": "Migrating from Viper Do not translate APIs call by call. Inventory search paths, config names, environment key replacement, defaults, aliases, remote providers, watchers, unmarshal hooks, and implicit precedence. 1. Pin current behavior with tests. 2. Define the target typed configuration. 3. Create explicit source order and environment strategy. 4. Choose merge policy for arrays and nested maps. 5. Move defaults into a declared layer. 6. Add validation and sensitive paths. 7. Compare outputs outside production. 8. Switch reload only after failure tests pass. Viper and Confii may differ on normalization, empty environment values, slice merge, and watcher timing. Treat each difference as a decision. Keep the old path for a controlled rollback window."
+  },
+  {
+    "title": "Multi-source loading",
+    "description": "Load configuration from files, environment variables, HTTP, Git, and cloud providers in an explicit order.",
+    "url": "/features/multi-source-loading/",
+    "content": "Multi source loading Load configuration from files, environment variables, HTTP, Git, and cloud providers in an explicit order. How Confii Go approaches it Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider specific tests in the production ready Go repository. Short example The exact imports and setup depend on the selected loaders or providers. Start with the five minute quick start and add one capability at a time. Important limitation Remote availability and authentication remain properties of the selected provider. Confii rejects failed candidates but cannot make an unavailable source available. Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them. Verify the claim Confii Go source Search relevant tests Documentation Trust centre"
+  },
+  {
+    "title": "Observability",
+    "description": "Observe Confii access, changes, reloads, and failures without leaking values.",
+    "url": "/docs/observability/observability/",
+    "content": "Observability Confii Go exposes lifecycle events and metrics for access and change. Record candidate acceptance, rejection, reload, extend, override restoration, secret refresh, or rollback. Safe telemetry Record event kind, duration, result, and bounded source identity. Avoid values, secrets, raw provider errors, and unbounded paths. Export through the application's OpenTelemetry pipeline. Test callbacks under concurrency and provider failure. Events are detached from live state so listeners cannot mutate the snapshot through shared payloads. Keep listener work short and queue expensive processing outside the configuration path."
+  },
+  {
+    "title": "Observability",
+    "description": "Subscribe to lifecycle events and metrics without turning configuration values into telemetry.",
+    "url": "/features/observability/",
+    "content": "Observability Subscribe to lifecycle events and metrics without turning configuration values into telemetry. How Confii Go approaches it Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider specific tests in the production ready Go repository. Short example The exact imports and setup depend on the selected loaders or providers. Start with the five minute quick start and add one capability at a time. Important limitation Telemetry destinations are application owned. Treat paths, source names, and error text as potentially sensitive. Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them. Verify the claim Confii Go source Search relevant tests Documentation Trust centre"
+  },
+  {
+    "title": "Privacy notice",
+    "description": "How Confii.dev handles visitor data.",
+    "url": "/legal/privacy/",
+    "content": "Privacy notice Effective date: 2026 08 01 Confii.dev is a static documentation site. It does not require an account and does not ask visitors to submit configuration, code, or secret values. Data this site may process The initial site uses no advertising trackers and no cross site behavioural profiling. If privacy preserving aggregate analytics are enabled in production, they may record page views, referring domains, coarse device information, and aggregate events such as quick start clicks or installation command copies. The implementation must not record copied command content, search snippets, configuration, code, or secret values. The interactive configuration demonstration runs entirely in your browser and uses fixed educational values. It does not transmit its state to a server. Third party destinations Links to GitHub, pkg.go.dev, OpenSSF, and provider documentation take you to services with their own privacy practices. Confii.dev does not control those services. Retention and contact Static hosting logs and aggregate analytics, when enabled, are retained according to the hosting provider's configuration. Privacy questions can be raised through the site issue tracker without posting sensitive information. This notice must be updated before adding forms, accounts, nonessential cookies, or any service that receives user entered content."
+  },
+  {
+    "title": "Production checklist",
+    "description": "Review Confii context, sources, validation, secrets, operations, and supply chain before deployment.",
+    "url": "/docs/operations/production-checklist/",
+    "content": "Production checklist Startup and sources Use NewWithContext for deployment cancellation or tracing. Set startup and runtime deadlines; call Close . Prefer named files and one canonical environment vocabulary. Run confii plan in deployment preflight. Validation and secrets Enable strict validation on load. Add cross field and environment rules. Route mixed secret providers explicitly. Declare sensitive paths and prefer workload identity. Runtime and supply chain Treat failed reloads as rejected candidates. Observe reload, refresh, drift, and rollback results. Test concurrent readers and invalid candidates. Protect exports and debug reports. Pin compatible modules and verify checksums, SBOMs, and provenance. Include only required provider build tags."
+  },
+  {
+    "title": "Project status and compatibility",
+    "description": "Current stability, compatibility, support, and limitations across the Confii ecosystem.",
+    "url": "/docs/getting-started/project-status/",
+    "content": "Project status Implementation Status Current production claim Confii Go Production ready v2.1.0 Confii Python In development None Confii TypeScript In development None Confii Rust In development None The supplied v2.1.0 source declares Go 1.25.0 and toolchain 1.25.12. Cloud loaders and secret stores are separate v2 modules and should be upgraded together with the root module. Confii follows semantic versioning and checks public API compatibility against the latest stable release. An incompatible public change requires a new major module path and migration guidance. Known boundaries include provider availability, opt in cloud dependency size, and application owned secret logging. Live OpenBao CI covers Token and AppRole; other auth adapters use protocol level tests. Cross language behavior contracts are not yet production guarantees. Check releases before upgrading and security before production adoption."
+  },
+  {
+    "title": "Release security",
+    "description": "Verify immutable tags, checksums, SBOMs, Sigstore bundles, and SLSA provenance.",
+    "url": "/features/release-security/",
+    "content": "Release security Verify immutable tags, checksums, SBOMs, Sigstore bundles, and SLSA provenance. How Confii Go approaches it Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider specific tests in the production ready Go repository. Short example The exact imports and setup depend on the selected loaders or providers. Start with the five minute quick start and add one capability at a time. Important limitation Verification proves an artifact's published identity and process evidence; it does not eliminate application level risk or replace dependency review. Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them. Verify the claim Confii Go source Search relevant tests Documentation Trust centre"
+  },
+  {
+    "title": "Releases",
+    "description": "Confii Go release notes, upgrade guidance, and verification artifacts.",
+    "url": "/releases/",
+    "content": "Releases v2.1.0 2026 08 01 Stable. This is the current production ready Confii Go release represented by the supplied source snapshot. Highlights Opt in file, environment, JSON, YAML, self reference, URL, command, and custom value resolvers Visual onboarding and configuration lifecycle documentation Local pull request readiness and patch coverage gates Race free self reference resolution and stronger watcher coverage Install or upgrade Review the v2 migration guide before upgrading from a v1 module path. Cloud users must keep confii go/v2 , loader/cloud/v2 , and secret/cloud/v2 on compatible versions. Verify a release Download the archive, checksums.txt , SPDX SBOM, Sigstore bundle, and provenance from the GitHub release. Verify checksums first, then validate the published attestation against the repository and tag. :::note Resilient builds This site uses checked in release metadata. A GitHub API outage cannot break the production build; updates are reviewed and committed deliberately. ::: Full changelog Release process"
+  },
+  {
+    "title": "Roadmap",
+    "description": "Current direction for the Confii configuration ecosystem.",
+    "url": "/roadmap/",
+    "content": "Roadmap Plans describe direction, not a delivery promise. Scope and sequence may change as implementation evidence and community needs evolve. Released Confii Go v2 production lifecycle: loading, merging, validation, secrets, introspection, drift, snapshots, reload, observability, and CLI Modular AWS, Azure, Google Cloud, IBM, Vault, and OpenBao integrations Verifiable release pipeline with SBOM and provenance artifacts In progress Confii Python Confii TypeScript Confii Rust Expanded cross language terminology and behavior contracts Confii.dev documentation and ecosystem discovery Planned Cross language compatibility matrix More runnable provider recipes Version aware documentation when an incompatible supported line requires it Interactive configuration playground feasibility review Under consideration Shared conformance fixtures across language implementations Machine readable integration catalogue Community adoption showcases Not planned A hosted configuration service presented as available before it exists Sending playground configuration to a server without explicit disclosure and consent Claiming parity for in development language implementations Track actionable work in the issue tracker and GitHub Discussions."
+  },
+  {
+    "title": "Secret resolution",
+    "description": "Resolve placeholders through environment, Vault/OpenBao, AWS, Azure, and GCP while preserving redaction metadata.",
+    "url": "/features/secrets/",
+    "content": "Secret resolution Resolve placeholders through environment, Vault/OpenBao, AWS, Azure, and GCP while preserving redaction metadata. How Confii Go approaches it Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider specific tests in the production ready Go repository. Short example The exact imports and setup depend on the selected loaders or providers. Start with the five minute quick start and add one capability at a time. Important limitation Applications can still leak a resolved secret through their own logs, exports, or error messages. Prefer workload identity and review every output boundary. Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them. Verify the claim Confii Go source Search relevant tests Documentation Trust centre"
+  },
+  {
+    "title": "Secrets",
+    "description": "Resolve Confii secret placeholders safely across environment and cloud stores.",
+    "url": "/docs/secrets/secrets/",
+    "content": "Secret resolution Configuration files should refer to secrets, not contain them. Confii supports environment backed secrets and opt in Vault/OpenBao, AWS, Azure, and Google Cloud providers. Prefer workload identity or short lived authentication. Use explicit provider routing with multiple stores, and declare sensitive paths for sensitive values that did not originate from a placeholder. Confii preserves sensitivity metadata and redacts built in diff, version, introspection, and documentation output. Application logging can still leak resolved values; never print the typed configuration. Provider outages or expired credentials reject refresh candidates. Define cache expiration and operational response deliberately."
+  },
+  {
+    "title": "Security",
+    "description": "Confii's supported versions, vulnerability reporting, threat boundaries, and release-integrity controls.",
+    "url": "/security/",
+    "content": "Security Supported versions Confii Go's local security policy currently identifies v2.1.0 as the latest release. Users should run the newest patch in a supported release line. Pre releases and development snapshots have no independent support window. Report privately Do not open a public issue for a suspected vulnerability. Use GitHub private vulnerability reporting. Include reproduction steps, affected versions, impact, and any proposed mitigation. The repository policy targets acknowledgment within 48 hours and initial assessment within five business days. These are project process targets, not a commercial service level agreement. Threat boundaries Configuration crosses trust boundaries: files, environment variables, remote providers, secret stores, hooks, and runtime mutations. Confii Go's controls include deep copy isolation, transactional publication and rollback, race tested observability, explicit sensitive paths, and redaction across diffs, versions, exports, and introspection. Powerful $ and $ resolvers are disabled by default. Enable them only for fully trusted configuration. Keep $ resolution rooted in an intentional working directory. Automated controls CodeQL, Govulncheck, OSV Scanner, dependency review, and Gitleaks Native Go fuzz targets and race detector suites Live OpenBao Token and AppRole interoperability checks SPDX 2.3 SBOMs, checksums, Sigstore bundles, and SLSA provenance Signed tags and reproducible CLI build checks REUSE machine readable licence compliance Read the source security policy Open the trust centre"
+  },
+  {
+    "title": "Snapshots and rollback",
+    "description": "Save, compare, and restore accepted Confii configuration versions.",
+    "url": "/docs/drift-and-rollback/snapshots/",
+    "content": "Snapshots and rollback Snapshots preserve accepted states for comparison and restoration. Version operations preserve sensitivity metadata and use the same validation and publication boundaries as mutations. Record why a snapshot exists and connect it to a deployment identifier. Limit retention according to policy. Protect persisted snapshots because display redaction does not make storage harmless. Rollback restores configuration state, not external side effects. Coordinate connections, writes, and remote resource changes in the application deployment plan."
+  },
+  {
+    "title": "Support",
+    "description": "Find the right Confii support and reporting channel.",
+    "url": "/support/",
+    "content": "Get help in the right place Need Channel Include Documentation question GitHub Discussions Page, goal, and what was unclear Bug report Issue tracker Version, minimal reproduction, expected and actual behavior Feature request Discussions Problem and constraints, not only a proposed API Security vulnerability Private advisory Reproduction, affected versions, impact General discussion GitHub Discussions Context and desired outcome Documentation change Page edit link or site issue Affected URL and correction Confii is community maintained. Public channels do not carry guaranteed response times. Commercial or enterprise support is not currently advertised. Before reporting a runtime problem, capture confii version , the selected environment, a redacted confii plan , and the smallest configuration that reproduces the issue. Never attach credentials or unredacted effective configuration."
+  },
+  {
+    "title": "Terms of use",
+    "description": "Terms for using the Confii.dev website and documentation.",
+    "url": "/legal/terms/",
+    "content": "Terms of use Confii.dev provides open source project information and documentation on an \"as is\" basis. It is not a managed configuration service, security certification, or commercial support commitment. Code samples are educational. Validate them against the Confii version used by your application, test failure paths, and apply your organization's security controls before production use. Never treat an example credential as real. Confii source code is licensed under the licence published in its repository. Site text, trademarks, and third party material may have separate terms. Links to third party services do not imply control or endorsement. To the extent permitted by applicable law, project contributors provide no warranty of uninterrupted availability, fitness for a particular purpose, or absence of defects. Nothing on this site overrides the licence accompanying a specific artifact."
+  },
+  {
+    "title": "Testing configuration",
+    "description": "Test Confii configuration success, failure, concurrency, and operational behavior.",
+    "url": "/docs/operations/testing/",
+    "content": "Testing configuration Test shared defaults, each environment override, conversion failure, validation boundaries, secret provider failure and redaction, accepted and rejected reloads, drift, rollback, and shutdown cleanup. Run with race on supported platforms. Keep provider integration tests isolated and use fake, local, or short lived credentials. Never put real secrets in fixtures or output."
+  },
+  {
+    "title": "Tracking the origin of every configuration value",
+    "description": "Source tracking turns precedence from tribal knowledge into inspectable evidence.",
+    "url": "/blog/tracking-the-origin-of-every-configuration-value/",
+    "content": "A final configuration map hides its history. The value database.host = db.internal does not tell us whether it came from a default, an environment file, a remote source, or an emergency override. That missing history slows reviews and incidents. Teams reconstruct precedence by reading startup code, deployment manifests, and shell environments, often while avoiding the very logs that might expose secrets. Track the write, not only the result Source tracking begins when a layer is applied. For each path, the system records a stable source identity and the override transition. The final value can then be explained with its origin and history. The identity must be safe. A source label should never contain credentials, signed query strings, or raw secret paths. Custom loaders should expose a bounded, stable name such as config/production.yaml or aws ssm:service config . Preserve metadata through transformation Tracking only loader writes is insufficient. Merge operations, type conversion, placeholder resolution, runtime mutation, secret refresh, snapshot restore, and rollback can all change the effective value or its classification. Confii carries source and sensitivity metadata through these transitions. When a value derived from a secret is versioned or restored, it must remain sensitive. When a reload candidate fails, its temporary history must not leak into the accepted snapshot. These are state integrity properties, not interface polish. They belong in regression and race tests. Explain without dumping An explanation interface should accept one path and return bounded evidence: current origin, override count, and history. Operators can inspect the source stack and plan separately. That is safer and more useful than serializing the full configuration. Debug reports still require protection because paths, source names, and errors can reveal operational detail even when values are redacted. Turn origin into a deployment check Source tracking is not only for incidents. A deployment preflight can assert that sensitive production paths originate from approved providers, that an emergency environment override is absent, or that a new layer did not unexpectedly take precedence. The policy belongs to the application or deployment system. Confii provides the evidence. Learn how to explain a value Explore drift detection"
+  },
+  {
+    "title": "Trademarks",
+    "description": "Guidance for referring to Confii names and branding.",
+    "url": "/legal/trademarks/",
+    "content": "Trademarks \"Confii\" and associated project marks identify the Confii open source ecosystem. You may accurately refer to the project, link to it, and state compatibility or use. Do not use Confii branding in a way that suggests official endorsement, project ownership, or production readiness for an implementation that the project marks as in development. Modified distributions should be described clearly so users can distinguish them from official releases. Third party names on comparison and integration pages belong to their respective owners. Their appearance is descriptive and does not imply sponsorship or endorsement. For questions about a proposed use, open a discussion in the project community before publishing."
+  },
+  {
+    "title": "Trust centre",
+    "description": "Evidence for Confii maintenance, testing, compatibility, security, and release claims.",
+    "url": "/trust/",
+    "content": "Trust centre This page links claims to evidence. It does not turn passing badges into guarantees. Control Current position Evidence Maintenance Confii Go active; other language implementations in development Repository activity Stable release v2.1.0, 2026 08 01 Releases Toolchain Go 1.25.0; toolchain 1.25.12 in local source go.mod Statement coverage 90% aggregate policy Quality policy Branch coverage 80% aggregate gate; latest documented audit above 87% Quality policy Concurrency Race detector suite on supported non Windows platforms CI workflows Vulnerability scanning CodeQL, Govulncheck, OSV, dependency review, Gitleaks Security tooling OpenSSF Best Practices and Security Insights metadata OpenSSF project 12279 Release integrity Checksums, SPDX SBOM, OpenVEX, Sigstore bundle, SLSA provenance Release process Licence MIT; REUSE metadata Licence Known limitations Cloud provider SDKs are opt in modules and require matching build tags. Live OpenBao CI covers Token and AppRole; other authentication adapters use protocol level tests and require provider side identity configuration. A library cannot prevent an application from logging or exporting resolved secrets incorrectly. Configuration availability still depends on the selected remote providers and credentials. Python, TypeScript, and Rust implementations are not production ready. Governance and deprecation The repository requires DCO sign off, independent review for material changes, resolved conversations, required checks, and verified commits reaching the protected branch. API compatibility checks compare each public module with the latest stable release. Incompatible changes require a new major module path and a migration plan. Security Production checklist Releases"
+  },
+  {
+    "title": "Type-safe configuration",
+    "description": "Materialize Confii values into Go structs and handle conversion errors.",
+    "url": "/docs/values/type-safe-configuration/",
+    "content": "Type safe configuration Config[T] keeps the desired application shape in the type system and returns T from Typed() . Typed materialization applies conversion rules and reports incompatible or missing required values. Treat these as configuration failures. Use typed getters for isolated values and generic materialization for the application contract. Keep defaults in a declared layer instead of scattering fallbacks through call sites. Values are copied across isolation boundaries so caller mutation cannot silently alter internal state. Still treat returned values as immutable unless a documented runtime mutation is intended."
+  },
+  {
+    "title": "Type-safe configuration",
+    "description": "Materialize the effective configuration into a generic Go type with explicit conversion and error handling.",
+    "url": "/features/type-safety/",
+    "content": "Type safe configuration Materialize the effective configuration into a generic Go type with explicit conversion and error handling. How Confii Go approaches it Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider specific tests in the production ready Go repository. Short example The exact imports and setup depend on the selected loaders or providers. Start with the five minute quick start and add one capability at a time. Important limitation Type safety begins after parsing and conversion. External producers still need schema, validation, and deployment checks. Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them. Verify the claim Confii Go source Search relevant tests Documentation Trust centre"
+  },
+  {
+    "title": "Validation",
+    "description": "Validate Confii candidates with struct tags, JSON Schema, and custom rules.",
+    "url": "/docs/validation/validation/",
+    "content": "Validation Validation runs before publication. Confii Go supports struct tags, JSON Schema, and custom validators. Use JSON Schema when non Go producers share the contract. Use a custom validator for cross field or deployment policy such as requiring TLS in production. Startup failure prevents construction. Reload validation failure rejects the private candidate while the previous snapshot remains available. Tests should cover valid boundaries, invalid categories, missing values, conversion failures, redacted errors, and reload rollback. Validation cannot prove remote reachability; pair it with provider connection tests and health checks."
+  },
+  {
+    "title": "Validation",
+    "description": "Run struct-tag, JSON Schema, and custom validators before a candidate becomes live.",
+    "url": "/features/validation/",
+    "content": "Validation Run struct tag, JSON Schema, and custom validators before a candidate becomes live. How Confii Go approaches it Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider specific tests in the production ready Go repository. Short example The exact imports and setup depend on the selected loaders or providers. Start with the five minute quick start and add one capability at a time. Important limitation Validation expresses the rules you provide. It does not prove that a valid endpoint is reachable or that credentials authorize the intended operation. Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them. Verify the claim Confii Go source Search relevant tests Documentation Trust centre"
+  },
+  {
+    "title": "Versioning and rollback",
+    "description": "Save snapshots, compare versions, and restore a previously accepted configuration.",
+    "url": "/features/versioning-and-rollback/",
+    "content": "Versioning and rollback Save snapshots, compare versions, and restore a previously accepted configuration. How Confii Go approaches it Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider specific tests in the production ready Go repository. Short example The exact imports and setup depend on the selected loaders or providers. Start with the five minute quick start and add one capability at a time. Important limitation Configuration rollback cannot roll back external side effects already performed by your application or a remote system. Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them. Verify the claim Confii Go source Search relevant tests Documentation Trust centre"
+  },
+  {
+    "title": "What is Confii?",
+    "description": "Understand the Confii ecosystem and the difference between configuration loading and management.",
+    "url": "/docs///",
+    "content": "What is Confii? Confii is a configuration management ecosystem. It defines a lifecycle for turning multiple inputs into a validated, explainable, and operable application configuration. Confii Go v2.1.0 is production ready. Confii Python, TypeScript, and Rust are in development. Their existence describes the ecosystem direction, not current feature parity. A loader answers \"how do I read this value?\" Confii also models ordered sources, environment selection, merge policy, secret resolution, validation, immutable publication, explanation, reload, drift, snapshots, rollback, events, and cleanup. Mental model Each source produces a layer . Confii merges layers into a private candidate , resolves and validates it, and publishes it only when the complete transaction succeeds. Readers continue using the last accepted snapshot while a reload candidate is prepared. Confii is useful when behavior must be consistent across services or auditable during incidents. For a small program with one immutable file, a narrower loader or custom code may be simpler. Confii cannot make a remote provider available, prevent application code from logging a resolved secret, or decide whether every detected difference is operationally harmful. Provider SDKs are opt in modules with explicit build tags. Next: install Confii Go or review project status."
+  },
+  {
+    "title": "Why Go needs configuration management, not another loader",
+    "description": "Loading values is the first step; production services need an explicit lifecycle.",
+    "url": "/blog/why-go-needs-configuration-management/",
+    "content": "A configuration loader answers a useful question: how do values get from a file or environment variable into a Go process? Production incidents begin with the questions that come next. Which source won? Was the value converted before or after the override? Did a reload publish half of a candidate? Can an operator see the origin without printing a secret? Can the application return to the last known good state? Those are configuration management questions. Loading is one transition A realistic service may combine shared YAML, an environment specific file, workload environment variables, a remote source, and secret placeholders. The important behavior is not the existence of each input. It is the contract between them. A useful contract names the source order, merge strategy, environment selection, conversion rules, validation stage, secret boundary, and publication point. If any of these stay implicit, two developers can read the same setup and predict different outputs. Confii Go treats each source as a layer. Layers build a private candidate. Resolution, hooks, typed materialization, and validation complete before the candidate is published. A failed runtime candidate leaves readers on the previous accepted snapshot. Production needs explanation When a value is wrong, \"it came from configuration\" is not a diagnosis. Operators need the active environment, source plan, current origin, and override history. This information must remain available without dumping the entire effective configuration. Source tracking makes precedence observable. Sensitivity metadata keeps known secrets redacted across explanation, drift, snapshots, and documentation output. The application still owns its logging boundary; no library can prevent code from printing a resolved field. Change needs a failure model A file watcher is easy to demonstrate and difficult to operate. Editors emit bursts of events. Included files change independently. Validation may fail. Provider calls may time out. Callbacks can race readers. A managed lifecycle defines what happens at every failure point: prepare privately, use context deadlines, validate completely, publish atomically, emit a bounded event, and retain the previous snapshot on rejection. That contract is more valuable than \"supports reload.\" Recovery completes the loop Diff and drift detection describe change. Snapshots and rollback provide a configuration recovery primitive. They do not reverse external effects already produced by the application, so deployment design still matters. But they give teams a consistent accepted state history instead of an ad hoc collection of exported files. Use the smallest sufficient system Not every program needs this machinery. One immutable file in a small process may be clearer with a narrow loader or custom code. Configuration management becomes valuable when multiple sources, dynamic change, secrets, auditability, or operational recovery are real requirements. The goal is not maximal features. It is a predictable lifecycle that developers and operators can verify. Read the mental model Try the quick start"
+  }
+]

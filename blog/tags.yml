@@ -1,0 +1,30 @@
+engineering:
+  label: Engineering
+  permalink: /engineering
+tutorials:
+  label: Tutorials
+  permalink: /tutorials
+releases:
+  label: Releases
+  permalink: /releases
+security:
+  label: Security
+  permalink: /security
+architecture:
+  label: Architecture
+  permalink: /architecture
+configuration-management:
+  label: Configuration management
+  permalink: /configuration-management
+go:
+  label: Go
+  permalink: /go
+devops:
+  label: DevOps
+  permalink: /devops
+comparisons:
+  label: Comparisons
+  permalink: /comparisons
+community:
+  label: Community
+  permalink: /community

@@ -1,0 +1,40 @@
+---
+title: Examples and recipes
+description: Working Confii Go examples from minimal loading through cloud-backed production patterns.
+---
+
+# Learn by running
+
+The companion examples exercise the same public v2 API documented here. Every recipe states its prerequisites, commands, expected result, and failure boundary.
+
+| Example               | Goal                                                 | Prerequisites                  |
+| --------------------- | ---------------------------------------------------- | ------------------------------ |
+| Minimal application   | Load typed configuration                             | Go 1.25+                       |
+| YAML + environment    | Override nested paths safely                         | Shell environment              |
+| Named environments    | Separate shared defaults from small overrides        | Go 1.25+                       |
+| Per-path merge        | Append one collection while replacing another        | Go 1.25+                       |
+| Secret resolution     | Keep secret values out of files                      | Environment store              |
+| Vault / OpenBao       | Resolve KV v2 values                                 | Docker, OpenBao                |
+| AWS / LocalStack      | Exercise opt-in cloud modules                        | Docker, build tag `aws`        |
+| Dynamic reload        | Reject invalid candidates and keep the last snapshot | fsnotify-compatible filesystem |
+| Drift and rollback    | Compare a baseline and restore a snapshot            | Go 1.25+                       |
+| Observability         | Subscribe to lifecycle events and metrics            | Go 1.25+                       |
+| Testing configuration | Isolate test values and assert failure cases         | `go test`                      |
+| Docker / Kubernetes   | Use workload identity and immutable defaults         | Container runtime              |
+
+## Run the companion application
+
+```bash
+git clone https://github.com/confiify/confii-go-examples
+cd confii-go-examples
+go test ./...
+go run ./cmd/confii-app
+```
+
+Expected local result: the service loads `config/default.yaml` and `config/development.yaml`, materializes the typed configuration, and prints redacted operational diagnostics.
+
+:::caution Failure cases are part of the example
+The cloud and Vault recipes intentionally document missing credentials, unavailable services, invalid values, and provider build-tag errors. Never replace fake values with production credentials in committed example files.
+:::
+
+[Quick start](/docs/getting-started/quick-start/) - [Companion repository](https://github.com/confiify/confii-go-examples)

@@ -1,0 +1,69 @@
+.hero {
+  padding: 7rem 0 5rem;
+  background:
+    radial-gradient(
+      circle at 75% 30%,
+      rgba(40, 191, 189, 0.16),
+      transparent 35%
+    ),
+    linear-gradient(180deg, var(--surface-deep), var(--ifm-background-color));
+  overflow: hidden;
+}
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(330px, 0.88fr);
+  gap: 5rem;
+  align-items: center;
+}
+.hero h1 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.96;
+  letter-spacing: -0.065em;
+  max-width: 900px;
+  margin: 0.6rem 0 1.5rem;
+}
+.lede {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.65;
+  max-width: 720px;
+  color: var(--text-muted);
+}
+.actions {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+}
+.compatibility {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 1rem;
+}
+.compatibility span {
+  padding-right: 1rem;
+  border-right: 1px solid var(--border);
+}
+@media (max-width: 900px) {
+  .hero {
+    padding: 4.5rem 0 3rem;
+  }
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 14vw, 5rem);
+  }
+}
+@media (max-width: 420px) {
+  .hero h1 {
+    font-size: 2.75rem;
+  }
+  .actions > a {
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -1,0 +1,35 @@
+---
+title: Command-line interface
+description: Initialize projects, inspect plans, validate, load, explain, diff, and test provider connections.
+---
+
+# Command-line interface
+
+Initialize projects, inspect plans, validate, load, explain, diff, and test provider connections.
+
+## How Confii Go approaches it
+
+Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive-value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider-specific tests in the production-ready Go repository.
+
+![Command-line interface flow](/diagrams/architecture-map.svg)
+
+## Short example
+
+```bash
+confii plan\nconfii validate\nconfii explain database.host
+```
+
+The exact imports and setup depend on the selected loaders or providers. Start with the [five-minute quick start](/docs/getting-started/quick-start/) and add one capability at a time.
+
+## Important limitation
+
+CLI output may reflect effective configuration. Use redaction, restrict CI artifacts, and review exports before sharing.
+
+Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them.
+
+## Verify the claim
+
+- [Confii Go source](https://github.com/confiify/confii-go)
+- [Search relevant tests](https://github.com/confiify/confii-go/search?q=cli&type=code)
+- [Documentation](/docs/)
+- [Trust centre](/trust/)

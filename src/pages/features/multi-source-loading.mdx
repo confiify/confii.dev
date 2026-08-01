@@ -1,0 +1,35 @@
+---
+title: Multi-source loading
+description: Load configuration from files, environment variables, HTTP, Git, and cloud providers in an explicit order.
+---
+
+# Multi-source loading
+
+Load configuration from files, environment variables, HTTP, Git, and cloud providers in an explicit order.
+
+## How Confii Go approaches it
+
+Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive-value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider-specific tests in the production-ready Go repository.
+
+![Multi-source loading flow](/diagrams/sources-precedence.svg)
+
+## Short example
+
+```go
+WithLoaders(loader.NewYAML("base.yaml"), loader.NewJSON("local.json"))
+```
+
+The exact imports and setup depend on the selected loaders or providers. Start with the [five-minute quick start](/docs/getting-started/quick-start/) and add one capability at a time.
+
+## Important limitation
+
+Remote availability and authentication remain properties of the selected provider. Confii rejects failed candidates but cannot make an unavailable source available.
+
+Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them.
+
+## Verify the claim
+
+- [Confii Go source](https://github.com/confiify/confii-go)
+- [Search relevant tests](https://github.com/confiify/confii-go/search?q=multi%20source%20loading&type=code)
+- [Documentation](/docs/)
+- [Trust centre](/trust/)

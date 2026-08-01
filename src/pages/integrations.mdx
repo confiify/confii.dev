@@ -1,0 +1,37 @@
+---
+title: Integrations
+description: Confii Go source, secret-store, observability, and deployment integrations with honest support status.
+---
+
+# Integrations
+
+Confii Go keeps cloud SDKs out of the core module. Provider integrations use separate modules and explicit build tags, so applications include only what they operate.
+
+| Integration                   | Status         | Module / tag            | Authentication              | Verification                      |
+| ----------------------------- | -------------- | ----------------------- | --------------------------- | --------------------------------- |
+| YAML, JSON, TOML, INI, dotenv | Stable         | core                    | filesystem                  | Unit, fuzz, and integration tests |
+| Environment variables         | Stable         | core                    | process environment         | Unit and precedence tests         |
+| HTTP sources                  | Stable         | core                    | caller-defined transport    | Unit and integration tests        |
+| Git sources                   | Stable         | loader modules          | repository credentials      | Integration tests                 |
+| AWS S3 and SSM                | Stable         | loader/cloud/v2/aws     | AWS default chain           | Isolated tagged consumer tests    |
+| Azure configuration           | Stable         | loader/cloud/v2/azure   | DefaultAzureCredential      | Isolated tagged consumer tests    |
+| Google Cloud                  | Stable         | loader/cloud/v2/gcp     | ADC/workload identity       | Isolated tagged consumer tests    |
+| IBM Cloud                     | Stable         | loader/cloud/v2/ibm     | provider credentials        | Isolated tagged consumer tests    |
+| Vault / OpenBao               | Stable         | secret/cloud/v2/vault   | Token, AppRole and adapters | Live OpenBao Token/AppRole CI     |
+| AWS Secrets Manager           | Stable         | secret/cloud/v2/aws     | AWS default chain           | SDK and tagged consumer tests     |
+| Azure Key Vault               | Stable         | secret/cloud/v2/azure   | DefaultAzureCredential      | SDK and tagged consumer tests     |
+| GCP Secret Manager            | Stable         | secret/cloud/v2/gcp     | ADC/workload identity       | SDK and tagged consumer tests     |
+| OpenTelemetry bridge          | Stable         | observe                 | application wiring          | Unit and race tests               |
+| Kubernetes and containers     | Stable pattern | core + chosen providers | workload identity preferred | Runnable companion examples       |
+
+## Install one provider
+
+```bash
+go get github.com/confiify/confii-go/loader/cloud/v2@latest
+go get github.com/confiify/confii-go/secret/cloud/v2@latest
+go build -tags aws ./...
+```
+
+Build tags are `aws`, `azure`, `gcp`, `vault`, and `ibm`. Keep the root, loader, and secret modules on compatible released versions.
+
+[Provider documentation](/docs/integrations/providers/) - [Runnable examples](/examples/)

@@ -1,0 +1,26 @@
+---
+title: Confii vs Koanf
+description: A dated, source-linked comparison of Confii Go and Koanf.
+---
+
+# Confii Go and Koanf
+
+**Verified:** 2026-08-01. **Confii:** v2.1.0. Reconfirm the Koanf release under evaluation.
+
+Koanf uses small provider and parser interfaces to load and merge configuration, which can be an excellent fit for applications that want a composable loading pipeline. Confii adds an opinionated operational lifecycle around that pipeline.
+
+| Area                     | Koanf                   | Confii Go                     |
+| ------------------------ | ----------------------- | ----------------------------- |
+| Provider-based loading   | Core design             | Loader modules                |
+| Struct unmarshal         | Yes                     | Generic typed materialization |
+| Watch support            | Provider-dependent      | Lifecycle-managed             |
+| Merge customization      | Global/custom callbacks | Named and per-path strategies |
+| Value origin history     | Application-owned       | Built in                      |
+| Secret stores            | Compose separately      | Routed placeholder providers  |
+| Drift / version rollback | Application-owned       | Built in                      |
+
+Koanf's smaller conceptual surface can be an advantage. Confii's additional machinery has a learning and dependency cost, particularly when cloud modules are enabled.
+
+Sources: [Koanf repository](https://github.com/knadh/koanf), [Confii architecture](https://github.com/confiify/confii-go/blob/main/docs/ARCHITECTURE.md).
+
+[Submit a correction](https://github.com/confiify/confii.dev/issues/new)

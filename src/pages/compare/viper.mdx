@@ -1,0 +1,32 @@
+---
+title: Confii vs Viper
+description: A dated, source-linked comparison of Confii Go and Viper.
+---
+
+# Confii Go and Viper
+
+**Verified:** 2026-08-01. **Confii:** v2.1.0. **Viper:** compare against the current version selected by your evaluation; re-run the method before adopting.
+
+Viper is a mature, widely used Go configuration library with files, environment variables, flags, remote sources, aliases, and watching. Confii targets a broader lifecycle with per-path merge policy, secret-provider routing, source history, drift, snapshots, rollback, validation transactions, and release-evidence controls.
+
+| Question                                     | Viper                          | Confii Go                    |
+| -------------------------------------------- | ------------------------------ | ---------------------------- |
+| Read common formats and environment values?  | Yes                            | Yes                          |
+| Watch configuration files?                   | Yes                            | Yes                          |
+| Generic typed configuration?                 | Decode/unmarshal patterns      | `Config[T]` and `Typed()`    |
+| Per-path merge strategies?                   | Not a documented core contract | Built in                     |
+| Explain complete value origin and overrides? | Application-owned              | Built in                     |
+| Drift, snapshots, and rollback?              | Application-owned              | Built in                     |
+| Secret-store placeholder resolution?         | Application/provider glue      | Built in with opt-in modules |
+
+## Choose Viper when
+
+You already depend on its conventions, need its established ecosystem, and do not need Confii's operational lifecycle. Migration cost is real and should be justified.
+
+## Choose Confii when
+
+Origin tracking, transactionally validated reload, provider-routed secrets, drift, or rollback are requirements you would otherwise build and maintain.
+
+Sources: [Viper documentation](https://github.com/spf13/viper), [Confii source](https://github.com/confiify/confii-go), [Confii merge tests](https://github.com/confiify/confii-go/search?q=merge+strategy&type=code).
+
+[Submit a correction](https://github.com/confiify/confii.dev/issues/new)

@@ -1,0 +1,11 @@
+{
+  "version": "v2.1.0",
+  "date": "2026-08-01",
+  "repository": "https://github.com/confiify/confii-go",
+  "releaseUrl": "https://github.com/confiify/confii-go/releases/tag/v2.1.0",
+  "module": "github.com/confiify/confii-go/v2",
+  "goVersion": "1.25.0",
+  "toolchain": "go1.25.12",
+  "license": "MIT",
+  "sourceRevision": "75fdd89d5ed8c6cafb276b47e63eeb5cdac7a572"
+}

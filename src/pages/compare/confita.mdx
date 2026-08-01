@@ -1,0 +1,16 @@
+---
+title: Confii vs Confita
+description: A dated comparison of Confii Go and Confita.
+---
+
+# Confii Go and Confita
+
+**Verified:** 2026-08-01. **Confii:** v2.1.0. Verify the exact Confita release used by your application.
+
+Confita focuses on loading configuration into structs from multiple backends. That narrow scope is attractive when initialization is the complete problem. Confii extends beyond loading into origin tracking, validation stages, secret resolution, runtime candidates, observability, drift, snapshots, and rollback.
+
+Evaluate the smallest system that satisfies your actual operational requirements. A service that loads once from environment variables may not benefit from a lifecycle manager. A service that reloads remote sources, routes secrets, or must explain effective values may.
+
+Sources: [Confita repository](https://github.com/heetch/confita), [Confii source](https://github.com/confiify/confii-go).
+
+[Submit a correction](https://github.com/confiify/confii.dev/issues/new)

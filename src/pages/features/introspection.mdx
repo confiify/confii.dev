@@ -1,0 +1,35 @@
+---
+title: Introspection
+description: Explain a value, inspect source layers, review override history, and export redacted diagnostics.
+---
+
+# Introspection
+
+Explain a value, inspect source layers, review override history, and export redacted diagnostics.
+
+## How Confii Go approaches it
+
+Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive-value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider-specific tests in the production-ready Go repository.
+
+![Introspection flow](/diagrams/debugging-operations.svg)
+
+## Short example
+
+```go
+info, err := cfg.Explain("database.host")
+```
+
+The exact imports and setup depend on the selected loaders or providers. Start with the [five-minute quick start](/docs/getting-started/quick-start/) and add one capability at a time.
+
+## Important limitation
+
+Introspection is only as precise as loader and mutation metadata. Custom integrations should supply stable, non-sensitive source identities.
+
+Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them.
+
+## Verify the claim
+
+- [Confii Go source](https://github.com/confiify/confii-go)
+- [Search relevant tests](https://github.com/confiify/confii-go/search?q=introspection&type=code)
+- [Documentation](/docs/)
+- [Trust centre](/trust/)

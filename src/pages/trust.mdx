@@ -1,0 +1,35 @@
+---
+title: Trust centre
+description: Evidence for Confii maintenance, testing, compatibility, security, and release claims.
+---
+
+# Trust centre
+
+This page links claims to evidence. It does not turn passing badges into guarantees.
+
+| Control                | Current position                                                | Evidence                                                                                     |
+| ---------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Maintenance            | Confii Go active; other language implementations in development | [Repository activity](https://github.com/confiify/confii-go/commits/main/)                   |
+| Stable release         | v2.1.0, 2026-08-01                                              | [Releases](https://github.com/confiify/confii-go/releases)                                   |
+| Toolchain              | Go 1.25.0; toolchain 1.25.12 in local source                    | [go.mod](https://github.com/confiify/confii-go/blob/main/go.mod)                             |
+| Statement coverage     | 90% aggregate policy                                            | [Quality policy](https://github.com/confiify/confii-go/blob/main/docs/QUALITY.md)            |
+| Branch coverage        | 80% aggregate gate; latest documented audit above 87%           | [Quality policy](https://github.com/confiify/confii-go/blob/main/docs/QUALITY.md)            |
+| Concurrency            | Race-detector suite on supported non-Windows platforms          | [CI workflows](https://github.com/confiify/confii-go/actions)                                |
+| Vulnerability scanning | CodeQL, Govulncheck, OSV, dependency review, Gitleaks           | [Security tooling](https://github.com/confiify/confii-go/blob/main/docs/SECURITY_TOOLING.md) |
+| OpenSSF                | Best Practices and Security Insights metadata                   | [OpenSSF project 12279](https://www.bestpractices.dev/projects/12279)                        |
+| Release integrity      | Checksums, SPDX SBOM, OpenVEX, Sigstore bundle, SLSA provenance | [Release process](https://github.com/confiify/confii-go/blob/main/docs/RELEASING.md)         |
+| Licence                | MIT; REUSE metadata                                             | [Licence](https://github.com/confiify/confii-go/blob/main/LICENSE)                           |
+
+## Known limitations
+
+- Cloud provider SDKs are opt-in modules and require matching build tags.
+- Live OpenBao CI covers Token and AppRole; other authentication adapters use protocol-level tests and require provider-side identity configuration.
+- A library cannot prevent an application from logging or exporting resolved secrets incorrectly.
+- Configuration availability still depends on the selected remote providers and credentials.
+- Python, TypeScript, and Rust implementations are not production-ready.
+
+## Governance and deprecation
+
+The repository requires DCO sign-off, independent review for material changes, resolved conversations, required checks, and verified commits reaching the protected branch. API compatibility checks compare each public module with the latest stable release. Incompatible changes require a new major module path and a migration plan.
+
+[Security](/security/) - [Production checklist](/docs/operations/production-checklist/) - [Releases](/releases/)

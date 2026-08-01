@@ -1,0 +1,29 @@
+---
+title: Comparison centre
+description: Reproducible, respectful comparisons between Confii and common Go configuration approaches.
+---
+
+# Compare configuration approaches
+
+The question is not whether another project is "good." It is whether its documented behavior matches the lifecycle your application needs.
+
+## Method
+
+Comparisons record the version, verification date, upstream documentation, and the category definition. Confii limitations remain visible. We do not infer support from feature names alone.
+
+| Approach         | Loading            | Typed materialization | Origin history     | Drift / snapshots  | Best fit                      |
+| ---------------- | ------------------ | --------------------- | ------------------ | ------------------ | ----------------------------- |
+| Confii Go v2.1.0 | Multi-source       | Generic `Config[T]`   | Built in           | Built in           | Managed production lifecycle  |
+| Basic loader     | Usually            | Varies                | Usually absent     | Application-owned  | Small, stable input surface   |
+| Viper            | Multi-source       | Decode to structs     | Limited            | Application-owned  | Established Go applications   |
+| Koanf            | Provider-based     | Unmarshal             | Limited            | Application-owned  | Composable loading pipeline   |
+| Custom code      | Whatever you build | Whatever you build    | Whatever you build | Whatever you build | Narrow, highly specific needs |
+
+Last verified: **2026-08-01**. Confii Go source revision: `75fdd89d5ed8c6cafb276b47e63eeb5cdac7a572`.
+
+- [Confii vs Viper](/compare/viper/)
+- [Confii vs Koanf](/compare/koanf/)
+- [Confii vs Confita](/compare/confita/)
+- [Confii vs custom configuration](/compare/custom-configuration/)
+
+Maintainers and users of compared projects are invited to [submit a correction](https://github.com/confiify/confii.dev/issues/new). A correction should include the affected statement, upstream version, and a primary source or reproducer.

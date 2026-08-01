@@ -1,0 +1,38 @@
+---
+title: Releases
+description: Confii Go release notes, upgrade guidance, and verification artifacts.
+---
+
+# Releases
+
+## v2.1.0 - 2026-08-01
+
+**Stable.** This is the current production-ready Confii Go release represented by the supplied source snapshot.
+
+### Highlights
+
+- Opt-in file, environment, JSON, YAML, self-reference, URL, command, and custom value resolvers
+- Visual onboarding and configuration-lifecycle documentation
+- Local pull-request readiness and patch-coverage gates
+- Race-free self-reference resolution and stronger watcher coverage
+
+### Install or upgrade
+
+```bash
+go get github.com/confiify/confii-go/v2@v2.1.0
+go install github.com/confiify/confii-go/v2/confii@v2.1.0
+go mod tidy
+go test ./...
+```
+
+Review the v2 migration guide before upgrading from a v1 module path. Cloud users must keep `confii-go/v2`, `loader/cloud/v2`, and `secret/cloud/v2` on compatible versions.
+
+### Verify a release
+
+Download the archive, `checksums.txt`, SPDX SBOM, Sigstore bundle, and provenance from the [GitHub release](https://github.com/confiify/confii-go/releases/tag/v2.1.0). Verify checksums first, then validate the published attestation against the repository and tag.
+
+:::note Resilient builds
+This site uses checked-in release metadata. A GitHub API outage cannot break the production build; updates are reviewed and committed deliberately.
+:::
+
+[Full changelog](https://github.com/confiify/confii-go/blob/main/CHANGELOG.md) - [Release process](https://github.com/confiify/confii-go/blob/main/docs/RELEASING.md)

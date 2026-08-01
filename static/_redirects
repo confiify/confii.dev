@@ -1,0 +1,5 @@
+https://www.confii.dev/* https://confii.dev/:splat 301
+https://docs.confii.dev/* https://confii.dev/docs/:splat 301
+https://blog.confii.dev/* https://confii.dev/blog/:splat 301
+/docs/intro/ /docs/ 301
+/docs/quickstart/ /docs/getting-started/quick-start/ 301

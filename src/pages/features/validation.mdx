@@ -1,0 +1,35 @@
+---
+title: Validation
+description: Run struct-tag, JSON Schema, and custom validators before a candidate becomes live.
+---
+
+# Validation
+
+Run struct-tag, JSON Schema, and custom validators before a candidate becomes live.
+
+## How Confii Go approaches it
+
+Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive-value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider-specific tests in the production-ready Go repository.
+
+![Validation flow](/diagrams/configuration-flow.svg)
+
+## Short example
+
+```go
+WithValidateOnLoad(true),\n    confii.WithStrictValidation(true)
+```
+
+The exact imports and setup depend on the selected loaders or providers. Start with the [five-minute quick start](/docs/getting-started/quick-start/) and add one capability at a time.
+
+## Important limitation
+
+Validation expresses the rules you provide. It does not prove that a valid endpoint is reachable or that credentials authorize the intended operation.
+
+Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them.
+
+## Verify the claim
+
+- [Confii Go source](https://github.com/confiify/confii-go)
+- [Search relevant tests](https://github.com/confiify/confii-go/search?q=validation&type=code)
+- [Documentation](/docs/)
+- [Trust centre](/trust/)

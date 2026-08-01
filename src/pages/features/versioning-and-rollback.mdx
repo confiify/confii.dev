@@ -1,0 +1,35 @@
+---
+title: Versioning and rollback
+description: Save snapshots, compare versions, and restore a previously accepted configuration.
+---
+
+# Versioning and rollback
+
+Save snapshots, compare versions, and restore a previously accepted configuration.
+
+## How Confii Go approaches it
+
+Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive-value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider-specific tests in the production-ready Go repository.
+
+![Versioning and rollback flow](/diagrams/runtime-lifecycle.svg)
+
+## Short example
+
+```go
+version, err := cfg.SaveVersion("before-rollout")\nerr = cfg.Rollback(version.ID)
+```
+
+The exact imports and setup depend on the selected loaders or providers. Start with the [five-minute quick start](/docs/getting-started/quick-start/) and add one capability at a time.
+
+## Important limitation
+
+Configuration rollback cannot roll back external side effects already performed by your application or a remote system.
+
+Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them.
+
+## Verify the claim
+
+- [Confii Go source](https://github.com/confiify/confii-go)
+- [Search relevant tests](https://github.com/confiify/confii-go/search?q=versioning%20and%20rollback&type=code)
+- [Documentation](/docs/)
+- [Trust centre](/trust/)

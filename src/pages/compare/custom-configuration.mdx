@@ -1,0 +1,16 @@
+---
+title: Confii vs custom configuration
+description: Decide when a shared configuration lifecycle is preferable to application-owned code.
+---
+
+# Confii or custom code?
+
+Custom configuration can be the right answer when inputs are few, immutable after startup, and owned by one team. It minimizes dependency surface and lets the application enforce exactly one contract.
+
+The cost appears when each service independently rebuilds precedence, typed conversion, validation order, secret redaction, watcher failure handling, drift, diagnostics, and rollback. Those implementations must be tested under concurrency and maintained across provider changes.
+
+Use custom code when the behavior fits on one page and failure cases remain obvious. Consider Confii when multiple services need the same explicit lifecycle, provider integrations, source evidence, or operational controls.
+
+A fair evaluation should prototype both approaches, count transitive dependencies including opt-in cloud modules, test malformed input and provider outages, and include the maintenance cost of bespoke security boundaries.
+
+[Confii architecture](https://github.com/confiify/confii-go/blob/main/docs/ARCHITECTURE.md) - [Submit a correction](https://github.com/confiify/confii.dev/issues/new)

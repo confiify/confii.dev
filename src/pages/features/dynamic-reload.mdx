@@ -1,0 +1,35 @@
+---
+title: Dynamic reload
+description: Watch configuration inputs, construct private candidates, and publish only after complete validation.
+---
+
+# Dynamic reload
+
+Watch configuration inputs, construct private candidates, and publish only after complete validation.
+
+## How Confii Go approaches it
+
+Confii keeps this capability inside the same lifecycle used for source ordering, validation, sensitive-value handling, transactional publication, introspection, and cleanup. The implementation is exercised by unit, integration, race, or provider-specific tests in the production-ready Go repository.
+
+![Dynamic reload flow](/diagrams/runtime-lifecycle.svg)
+
+## Short example
+
+```go
+if err := cfg.ReloadWithContext(ctx); err != nil {\n    // previous snapshot remains active\n}
+```
+
+The exact imports and setup depend on the selected loaders or providers. Start with the [five-minute quick start](/docs/getting-started/quick-start/) and add one capability at a time.
+
+## Important limitation
+
+Filesystem watch semantics vary by platform and editor. Remote sources require an application-controlled trigger or provider integration.
+
+Python, TypeScript, and Rust implementations are in development; this page does not claim production parity for them.
+
+## Verify the claim
+
+- [Confii Go source](https://github.com/confiify/confii-go)
+- [Search relevant tests](https://github.com/confiify/confii-go/search?q=dynamic%20reload&type=code)
+- [Documentation](/docs/)
+- [Trust centre](/trust/)

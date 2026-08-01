@@ -1,0 +1,33 @@
+---
+title: Security
+description: Confii's supported versions, vulnerability reporting, threat boundaries, and release-integrity controls.
+---
+
+# Security
+
+## Supported versions
+
+Confii Go's local security policy currently identifies **v2.1.0** as the latest release. Users should run the newest patch in a supported release line. Pre-releases and development snapshots have no independent support window.
+
+## Report privately
+
+Do not open a public issue for a suspected vulnerability. Use [GitHub private vulnerability reporting](https://github.com/confiify/confii-go/security/advisories/new). Include reproduction steps, affected versions, impact, and any proposed mitigation.
+
+The repository policy targets acknowledgment within 48 hours and initial assessment within five business days. These are project process targets, not a commercial service-level agreement.
+
+## Threat boundaries
+
+Configuration crosses trust boundaries: files, environment variables, remote providers, secret stores, hooks, and runtime mutations. Confii Go's controls include deep-copy isolation, transactional publication and rollback, race-tested observability, explicit sensitive paths, and redaction across diffs, versions, exports, and introspection.
+
+Powerful `${url:...}` and `${cmd:...}` resolvers are disabled by default. Enable them only for fully trusted configuration. Keep `${file:...}` resolution rooted in an intentional working directory.
+
+## Automated controls
+
+- CodeQL, Govulncheck, OSV Scanner, dependency review, and Gitleaks
+- Native Go fuzz targets and race-detector suites
+- Live OpenBao Token and AppRole interoperability checks
+- SPDX 2.3 SBOMs, checksums, Sigstore bundles, and SLSA provenance
+- Signed tags and reproducible CLI build checks
+- REUSE machine-readable licence compliance
+
+[Read the source security policy](https://github.com/confiify/confii-go/blob/main/SECURITY.md) - [Open the trust centre](/trust/)

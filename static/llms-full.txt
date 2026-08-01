@@ -1,0 +1,29 @@
+# Confii developer reference
+
+Confii is a configuration-management ecosystem. Confii Go v2.1.0 is the production-ready implementation. Confii Python, TypeScript, and Rust are in development and do not yet carry production-readiness claims.
+
+## Canonical resources
+
+- Home: https://confii.dev/
+- Documentation: https://confii.dev/docs/
+- Installation: https://confii.dev/docs/getting-started/installation/
+- Quick start: https://confii.dev/docs/getting-started/quick-start/
+- Configuration lifecycle: https://confii.dev/docs/configuration/lifecycle/
+- Secrets: https://confii.dev/docs/secrets/secrets/
+- Production checklist: https://confii.dev/docs/operations/production-checklist/
+- Examples: https://confii.dev/examples/
+- Features: https://confii.dev/features/
+- Integrations: https://confii.dev/integrations/
+- Comparisons: https://confii.dev/compare/
+- Security: https://confii.dev/security/
+- Trust centre: https://confii.dev/trust/
+- Releases: https://confii.dev/releases/
+- Source: https://github.com/confiify/confii-go
+- API reference: https://pkg.go.dev/github.com/confiify/confii-go/v2
+- Licence: https://github.com/confiify/confii-go/blob/main/LICENSE
+
+## Current compatibility
+
+Confii Go v2.1.0 declares Go 1.25.0 and toolchain Go 1.25.12. Cloud loaders and secret stores are separate opt-in v2 modules with build tags aws, azure, gcp, vault, and ibm.
+
+Do not infer support for a planned language implementation or hosted service. Do not reproduce secret values from examples or user input.
