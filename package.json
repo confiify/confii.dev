@@ -54,7 +54,7 @@
     "license-checker-rseidelsohn": "5.0.1",
     "markdownlint-cli2": "0.18.1",
     "prettier": "3.9.6",
-    "typescript": "6.0.2",
+    "typescript": "6.0.3",
     "typescript-eslint": "8.65.0"
   },
   "pnpm": {
